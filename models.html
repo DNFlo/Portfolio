@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D Models | Danielle N. Florie</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2 class="logo">Danielle N. Florie</h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="unreal.html">Unreal Engine Projects</a></li>
+            <li><a href="models.html">3D Models</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="models-page">
+
+        <!-- Page Header -->
+        <header class="project-header">
+
+            <p class="section-label">ASSET CREATION &amp; PROP DESIGN</p>
+
+            <h1>3D Model Collection</h1>
+
+            <p class="intro">
+                A collection of original 3D models created for game
+                development, environmental design, and independent
+                modeling projects. These assets demonstrate my experience
+                with geometry, proportions, and asset creation.
+            </p>
+
+            <p class="gallery-instruction">
+                Select any model to enlarge the image.
+            </p>
+
+        </header>
+
+
+        <!-- Model Gallery -->
+        <div class="asset-gallery" id="asset-gallery"></div>
+
+
+        <!-- Enlarged Image Viewer -->
+        <dialog class="image-viewer" id="image-viewer">
+
+            <button class="close-viewer"
+                    id="close-viewer"
+                    aria-label="Close image">
+                &times;
+            </button>
+
+            <img id="expanded-image" src="" alt="">
+
+            <h2 id="expanded-title"></h2>
+
+        </dialog>
+
+    </main>
+
+
+    <!-- Copyright Footer -->
+    <footer>
+        <p>&copy; 2026 Danielle N. Florie. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Model Gallery JavaScript -->
+    <script>
+
+        const models = [
+
+            ["Bag.png", "Bag"],
+            ["Bedroom.png", "Bedroom Environment"],
+            ["BookStack.png", "Book Stack"],
+            ["Chairs.png", "Chairs"],
+            ["DeskLamp.png", "Desk Lamp"],
+            ["FileBox.png", "File Box"],
+            ["FilingCabinet.png", "Filing Cabinet"],
+            ["Fridge.png", "Refrigerator"],
+            ["Goblet.png", "Goblet"],
+            ["Hatchet.png", "Hatchet"],
+            ["Key.png", "Key"],
+            ["Keys.png", "Keys"],
+            ["Kitchen.png", "Kitchen Environment"],
+            ["Microwave.png", "Microwave"],
+            ["MiscModel.png", "Miscellaneous Model"],
+            ["Nightstand.png", "Nightstand"],
+            ["OctPlatform.png", "Octagonal Platform"],
+            ["OfficeSupplies.png", "Office Supplies"],
+            ["PickHolder.png", "Guitar Pick Holder"],
+            ["Pillow.png", "Pillow"],
+            ["PowerUpCell.png", "Power-Up Cell"],
+            ["Radio.png", "Radio"],
+            ["ShipWheel.png", "Ship Wheel"],
+            ["Terminal.png", "Terminal"],
+            ["Toilet.png", "Toilet"],
+            ["VendingMachine.png", "Vending Machine"]
+
+        ];
+
+
+        const gallery = document.getElementById("asset-gallery");
+        const viewer = document.getElementById("image-viewer");
+        const expandedImage = document.getElementById("expanded-image");
+        const expandedTitle = document.getElementById("expanded-title");
+
+
+        models.forEach(([filename, name]) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "asset-card";
+
+            const image = document.createElement("img");
+
+            image.src = "images/3d-models/" + filename;
+            image.alt = name;
+            image.loading = "lazy";
+
+            const title = document.createElement("h3");
+
+            title.textContent = name;
+
+            card.appendChild(image);
+            card.appendChild(title);
+
+            card.addEventListener("click", () => {
+
+                expandedImage.src = image.src;
+                expandedImage.alt = name;
+                expandedTitle.textContent = name;
+
+                viewer.showModal();
+
+            });
+
+            gallery.appendChild(card);
+
+        });
+
+
+        document.getElementById("close-viewer")
+            .addEventListener("click", () => {
+
+                viewer.close();
+
+            });
+
+
+        viewer.addEventListener("click", (event) => {
+
+            if (event.target === viewer) {
+
+                viewer.close();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

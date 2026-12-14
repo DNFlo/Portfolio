@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mosswood | Danielle N. Florie</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2 class="logo">Danielle N. Florie</h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="unreal.html">Unreal Engine Projects</a></li>
+            <li><a href="models.html">3D Models</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="project-page">
+
+        <!-- Back Button -->
+        <a href="index.html" class="back-link">
+            &larr; Back to Home
+        </a>
+
+
+        <!-- Project Header -->
+        <header class="project-header">
+
+            <p class="section-label">GAME DEVELOPMENT</p>
+
+            <h1>Mosswood</h1>
+
+            <p class="project-subtitle">
+                Gameplay Programming • Level Design • 3D Modeling
+            </p>
+
+        </header>
+
+
+        <!-- Project Showcase -->
+        <!-- Media Carousel -->
+<div class="media-carousel">
+
+    <div class="media-track">
+
+        
+        <div class="media-slide">
+            <img src="images/Mosswood.png"
+                 alt="Mosswood Forest">
+        </div>
+
+        <div class="media-slide">
+            <img src="images/CaveScreenshot.png"
+                 alt="Mosswood Cave">
+        </div>
+
+        <div class="media-slide">
+            <img src="images/LevelImage.png"
+                 alt="Mosswood Building System">
+        </div>
+
+        <div class="media-slide">
+            <iframe
+    class="gameplay-video"
+    src="https://www.youtube.com/embed/oPjcTtAy88I"
+    title="Gameplay Demonstration"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+        </div>
+
+    </div>
+
+    <button type="button" class="carousel-prev"
+            aria-label="Previous slide"
+            onclick="moveSlide(this, -1)">
+        &#10094;
+    </button>
+
+    <button type="button" class="carousel-next"
+            aria-label="Next slide"
+            onclick="moveSlide(this, 1)">
+        &#10095;
+    </button>
+
+</div>
+
+
+        <!-- Project Overview -->
+        <section class="project-section">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                Mosswood is a first-person survival game developed in
+                Unreal Engine using C++ programming and Blueprint visual
+                scripting. The game focuses on resource gathering,
+                crafting, building, exploration, and player survival.
+            </p>
+
+            <p>
+                Players must manage their health, hunger, and stamina
+                while exploring a forest environment, collecting
+                resources, constructing structures, and completing
+                objectives. An additional cave environment provides
+                further opportunities for exploration and resource
+                collection.
+            </p>
+
+        </section>
+
+
+        <!-- Tools and Skills -->
+        <section class="project-section">
+
+            <h2>Tools &amp; Skills</h2>
+
+            <div class="skills-list">
+                <span>Unreal Engine 5</span>
+                <span>C++</span>
+                <span>Blueprints</span>
+                <span>Blender</span>
+                <span>3ds Max</span>
+                <span>Visual Studio</span>
+                <span>Level Design</span>
+                <span>Level Blocking</span>
+                <span>3D Modeling</span>
+                <span>UI Design</span>
+                <span>Gameplay Programming</span>
+                <span>Material Development</span>
+                <span>Lighting</span>
+            </div>
+
+        </section>
+
+
+        <!-- Gameplay Features -->
+        <section class="project-section">
+
+            <h2>Gameplay Features</h2>
+
+            <ul class="feature-list">
+                <li>First-person movement and exploration</li>
+                <li>Health, hunger, and stamina management</li>
+                <li>Resource collection and inventory systems</li>
+                <li>Crafting and structure placement</li>
+                <li>Campfire healing and damage systems</li>
+                <li>Forest and cave environments</li>
+                <li>Objective tracking and progression</li>
+                <li>Custom menus and player HUD</li>
+                <li>Adjustable mouse sensitivity</li>
+                <li>Win and loss conditions</li>
+            </ul>
+
+        </section>
+
+
+        <!-- Development Process -->
+        <section class="project-section">
+
+            <h2>Development Process</h2>
+
+            <p>
+                Development began with implementing the core gameplay
+                mechanics and survival systems. C++ programming was
+                used to establish foundational player functionality,
+                while Blueprint visual scripting supported gameplay
+                interactions and interface development.
+            </p>
+
+            <p>
+                Following the implementation and testing of the core
+                mechanics, development transitioned into level blocking,
+                environment design, and custom asset creation. Blender
+                and 3ds Max were used to develop assets that supported
+                the game's visual direction and gameplay requirements.
+            </p>
+
+            <p>
+                The refinement phase focused on improving the player
+                experience through interface design, environmental
+                lighting, collision adjustments, gameplay testing,
+                and material development.
+            </p>
+
+            <p>
+                This project strengthened my understanding of the
+                complete game development pipeline, from foundational
+                programming and gameplay prototyping to environment
+                development and final presentation.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Copyright Footer -->
+    <footer>
+        <p>&copy; 2026 Danielle N. Florie. All rights reserved.</p>
+    </footer>
+<script>
+    function moveSlide(button, direction) {
+
+        const carousel = button.closest(".media-carousel");
+        const track = carousel.querySelector(".media-track");
+        const slides = carousel.querySelectorAll(".media-slide");
+
+        let currentSlide = Number(carousel.dataset.slide || 0);
+
+        carousel.querySelectorAll("video").forEach(video => {
+            video.pause();
+        });
+
+        currentSlide += direction;
+
+        if (currentSlide >= slides.length) {
+            currentSlide = 0;
+        }
+
+        if (currentSlide < 0) {
+            currentSlide = slides.length - 1;
+        }
+
+        carousel.dataset.slide = currentSlide;
+
+        track.style.transform =
+            `translateX(-${currentSlide * 100}%)`;
+    }
+</script>
+</body>
+
+</html>

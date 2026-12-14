@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arena Shooter | Danielle N. Florie</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2 class="logo">Danielle N. Florie</h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="unreal.html">Unreal Engine Projects</a></li>
+            <li><a href="models.html">3D Models</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="project-page">
+
+        <!-- Back Button -->
+        <a href="index.html" class="back-link">
+            &larr; Back to Home
+        </a>
+
+
+        <!-- Project Header -->
+        <header class="project-header">
+
+            <p class="section-label">GAME DEVELOPMENT</p>
+
+            <h1>Arena Shooter</h1>
+
+            <p class="project-subtitle">
+                Gameplay Programming • AI Development • Level Design
+            </p>
+
+        </header>
+
+
+        <!-- Media Carousel -->
+        <div class="media-carousel">
+
+            <div class="media-track">
+
+                  <div class="media-slide">
+                    <img src="images/ArenaMenu.png"
+                         alt="Arena Menu">
+                </div>
+                
+                <div class="media-slide">
+                    <img src="images/ArenaGame.png"
+                         alt="Arena Shooter Gameplay">
+                </div>
+
+                <div class="media-slide">
+                    <img src="images/ArenaMap.png"
+                         alt="Arena Environment">
+                </div>
+
+               
+
+                   <div class="media-slide">
+                    <img src="images/ArenaModels.png"
+                         alt="Arena Level Design">
+                </div>
+
+                <div class="media-slide">
+                    <iframe
+    class="gameplay-video"
+    src="https://www.youtube.com/embed/7DMslHoS4pI"
+    title="Gameplay Demonstration"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+                </div>
+
+            </div>
+
+            <button type="button" class="carousel-prev"
+                    aria-label="Previous slide"
+                    onclick="moveSlide(this, -1)">
+                &#10094;
+            </button>
+
+            <button type="button" class="carousel-next"
+                    aria-label="Next slide"
+                    onclick="moveSlide(this, 1)">
+                &#10095;
+            </button>
+
+        </div>
+
+
+        <!-- Project Overview -->
+        <section class="project-section">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                Arena Shooter is a combat-focused game developed in
+                Unreal Engine that explores artificial intelligence,
+                gameplay mechanics, player progression, and environmental
+                design within an arena-based setting.
+            </p>
+
+            <p>
+                Players engage enemy AI while navigating the environment
+                and utilizing pickups to improve their chances of survival.
+                The project focuses on creating responsive gameplay systems
+                and interactions between the player, enemies, and environment.
+            </p>
+
+        </section>
+
+
+        <!-- Tools and Skills -->
+        <section class="project-section">
+
+            <h2>Tools &amp; Skills</h2>
+
+            <div class="skills-list">
+                <span>Unreal Engine 5</span>
+                <span>Blueprints</span>
+                <span>Artificial Intelligence</span>
+                <span>AI Navigation</span>
+                <span>Gameplay Programming</span>
+                <span>Level Design</span>
+                <span>Level Blocking</span>
+                <span>UI Design</span>
+                <span>Combat Systems</span>
+                <span>Collision Systems</span>
+            </div>
+
+        </section>
+
+
+        <!-- Gameplay Features -->
+        <section class="project-section">
+
+            <h2>Gameplay Features</h2>
+
+            <ul class="feature-list">
+                <li>Arena-based combat</li>
+                <li>Enemy AI movement and navigation</li>
+                <li>Enemy tracking and attack behavior</li>
+                <li>Player combat mechanics</li>
+                <li>Health pickups</li>
+                <li>Shield pickups</li>
+                <li>Temporary movement speed boosts</li>
+                <li>Player and enemy damage systems</li>
+            </ul>
+
+        </section>
+
+
+        <!-- Development Process -->
+        <section class="project-section">
+
+            <h2>Development Process</h2>
+
+            <p>
+                Development focused on establishing the core combat
+                mechanics and enemy behavior before transitioning into
+                level design and environmental development.
+            </p>
+
+            <p>
+                Enemy AI systems were developed to support navigation,
+                player detection, pursuit, and combat interactions.
+                Pickup systems were implemented to provide additional
+                gameplay opportunities through health restoration,
+                shields, and temporary movement speed increases.
+            </p>
+
+            <p>
+                Level blocking and gameplay testing were used to evaluate
+                movement, combat encounters, and interactions between
+                the player and enemy AI.
+            </p>
+
+            <p>
+                This project strengthened my understanding of artificial
+                intelligence, Blueprint visual scripting, gameplay
+                programming, and the relationship between level design
+                and player experience.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Copyright Footer -->
+    <footer>
+        <p>&copy; 2026 Danielle N. Florie. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Media Carousel Logic -->
+    <script>
+
+        function moveSlide(button, direction) {
+
+            const carousel = button.closest(".media-carousel");
+            const track = carousel.querySelector(".media-track");
+            const slides = carousel.querySelectorAll(".media-slide");
+
+            let currentSlide = Number(carousel.dataset.slide || 0);
+
+            carousel.querySelectorAll("video").forEach(video => {
+                video.pause();
+            });
+
+            currentSlide += direction;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            carousel.dataset.slide = currentSlide;
+
+            track.style.transform =
+                `translateX(-${currentSlide * 100}%)`;
+        }
+
+    </script>
+
+</body>
+
+</html>
