@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 875"
+     preserveAspectRatio="xMidYMid slice">
+
+    <g fill="none"
+       stroke="#a15f48"
+       stroke-width="1.2"
+       opacity="0.25">
+
+        <!-- Top Left Continuous Waves -->
+
+        <path d="M-200 725 C-375 162 600 375 425 -175"/>
+        <path d="M-162 725 C-337 162 638 375 463 -175"/>
+        <path d="M-112 725 C-287 162 688 375 513 -175"/>
+        <path d="M-72 725 C-247 162 728 375 553 -175"/>
+        <path d="M-2 725 C-177 162 798 375 623 -175"/>
+        <path d="M53 725 C-122 162 853 375 678 -175"/>
+
+
+        <!-- Bottom Right Continuous Waves -->
+
+        <path d="M1175 1050 C1000 500 1975 712 1800 150"/>
+        <path d="M1127 1050 C952 500 1927 712 1752 150"/>
+        <path d="M1092 1050 C917 500 1892 712 1717 150"/>
+        <path d="M1032 1050 C857 500 1832 712 1657 150"/>
+        <path d="M990 1050 C815 500 1790 712 1615 150"/>
+        <path d="M918 1050 C743 500 1718 712 1543 150"/>
+
+    </g>
+
+</svg>
