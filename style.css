@@ -1138,3 +1138,75 @@ footer p {
         transform: none;
     }
 }
+
+/* ========================================
+   RESPONSIVE MOBILE NAVIGATION
+======================================== */
+
+/* Hide hamburger on desktop */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 8px;
+    line-height: 1;
+}
+
+/* Mobile and tablet navigation */
+
+@media (max-width: 900px) {
+
+    nav {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 16px 24px;
+    }
+
+    nav .logo {
+        font-size: 20px;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+        padding: 12px 0 0;
+        margin: 12px 0 0;
+        border-top: 1px solid var(--border);
+    }
+
+    nav .nav-links.active {
+        display: flex;
+    }
+
+    nav .nav-links li {
+        width: 100%;
+        list-style: none;
+    }
+
+    nav .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 16px;
+        color: var(--text-secondary);
+    }
+
+    nav .nav-links a:hover {
+        color: var(--accent);
+    }
+}
