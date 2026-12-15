@@ -204,7 +204,20 @@
     <footer>
         <p>&copy; 2026 Danielle N. Florie. All rights reserved.</p>
     </footer>
+<script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
 
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.innerHTML = isOpen ? "&#10005;" : "&#9776;";
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+</script>
 </body>
 
 </html>
